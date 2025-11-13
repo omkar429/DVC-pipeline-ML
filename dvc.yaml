@@ -1,0 +1,11 @@
+stages:
+  make_data:
+    cmd: python src\dataset.py .\dataa\raw\creditcard.csv .\dataa\processed\
+    deps:
+      - .\src\dataset.py 
+      - .\dataa\raw\creditcard.csv
+    params:
+      - make_data.test_size
+      - make_data.seed
+    outs:
+      - .\dataa\processed\

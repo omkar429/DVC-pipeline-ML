@@ -1,0 +1,23 @@
+schema: '2.0'
+stages:
+  make_data:
+    cmd: python src\dataset.py .\dataa\raw\creditcard.csv .\dataa\processed\
+    deps:
+    - path: .\dataa\raw\creditcard.csv
+      hash: md5
+      md5: e90efcb83d69faf99fcab8b0255024de
+      size: 150828752
+    - path: .\src\dataset.py
+      hash: md5
+      md5: ba0bf64f1d8b3482fbd71a53249e5fb3
+      size: 1182
+    params:
+      params.yaml:
+        make_data.seed: 42
+        make_data.test_size: 0.2
+    outs:
+    - path: .\dataa\processed\
+      hash: md5
+      md5: e4ded850f6e4eef0a89e00e0b146656a.dir
+      size: 151101986
+      nfiles: 2
