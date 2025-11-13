@@ -9,3 +9,18 @@ stages:
       - make_data.seed
     outs:
       - .\dataa\processed\
+
+
+
+  train_model:
+    cmd: python src\modeling\train.py .\dataa\processed\train.csv .\dataa\processed\test.csv .\params.yaml .\models\
+    deps:
+      - .\src\modeling\train.py
+      - .\dataa\processed\train.csv
+      - .\dataa\processed\test.csv
+      - .\params.yaml
+    params:
+      - train_model.n_estimators
+      - train_model.random_state
+    outs:
+      - .\models\

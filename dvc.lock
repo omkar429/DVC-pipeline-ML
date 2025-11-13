@@ -7,6 +7,10 @@ stages:
       hash: md5
       md5: e90efcb83d69faf99fcab8b0255024de
       size: 150828752
+    - path: .\params.yaml
+      hash: md5
+      md5: dd0ddf4641dbd4908b3534de017ce1a5
+      size: 97
     - path: .\src\dataset.py
       hash: md5
       md5: ba0bf64f1d8b3482fbd71a53249e5fb3
@@ -21,3 +25,33 @@ stages:
       md5: 4a6b7da3389d8d4152a5774209652013.dir
       size: 151102527
       nfiles: 2
+  train_model:
+    cmd: python src\modeling\train.py .\dataa\processed\train.csv .\dataa\processed\test.csv
+      .\params.yaml .\models\
+    deps:
+    - path: .\dataa\processed\test.csv
+      hash: md5
+      md5: dbf25a841c633baf05e5c52196acec37
+      size: 45329688
+    - path: .\dataa\processed\train.csv
+      hash: md5
+      md5: 6c8081bfbea9c02d231244d4a2ce0691
+      size: 105772839
+    - path: .\params.yaml
+      hash: md5
+      md5: dd0ddf4641dbd4908b3534de017ce1a5
+      size: 97
+    - path: .\src\modeling\train.py
+      hash: md5
+      md5: 4a722cecacc90bbb1dac3c3b4ce09473
+      size: 1722
+    params:
+      params.yaml:
+        train_model.n_estimators: 200
+        train_model.random_state: 42
+    outs:
+    - path: .\models\
+      hash: md5
+      md5: 194b602bcda5f6eb0a518220751df2da.dir
+      size: 4532249
+      nfiles: 1
