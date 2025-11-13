@@ -7,22 +7,18 @@ stages:
       hash: md5
       md5: e90efcb83d69faf99fcab8b0255024de
       size: 150828752
-    - path: .\params.yaml
-      hash: md5
-      md5: dd0ddf4641dbd4908b3534de017ce1a5
-      size: 97
     - path: .\src\dataset.py
       hash: md5
       md5: ba0bf64f1d8b3482fbd71a53249e5fb3
       size: 1182
     params:
       params.yaml:
-        make_data.seed: 50
-        make_data.test_size: 0.3
+        make_data.seed: 23
+        make_data.test_size: 0.2
     outs:
     - path: .\dataa\processed\
       hash: md5
-      md5: 4a6b7da3389d8d4152a5774209652013.dir
+      md5: fcd0de5a444c032acf61ffbd68275b8b.dir
       size: 151102527
       nfiles: 2
   train_model:
@@ -31,15 +27,15 @@ stages:
     deps:
     - path: .\dataa\processed\test.csv
       hash: md5
-      md5: dbf25a841c633baf05e5c52196acec37
-      size: 45329688
+      md5: 5a4af6097411059b2a8ddaaf168234ec
+      size: 30219876
     - path: .\dataa\processed\train.csv
       hash: md5
-      md5: 6c8081bfbea9c02d231244d4a2ce0691
-      size: 105772839
+      md5: dece9df6d2d8ad211110fab176c44223
+      size: 120882651
     - path: .\params.yaml
       hash: md5
-      md5: dd0ddf4641dbd4908b3534de017ce1a5
+      md5: 9ba7f4a5ac1efef19d834c6c205ad26a
       size: 97
     - path: .\src\modeling\train.py
       hash: md5
@@ -52,6 +48,6 @@ stages:
     outs:
     - path: .\models\
       hash: md5
-      md5: 194b602bcda5f6eb0a518220751df2da.dir
-      size: 4532249
+      md5: 29e8291ba9241b0fb1c04f6ec46729ba.dir
+      size: 5546969
       nfiles: 1
