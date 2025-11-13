@@ -13,11 +13,11 @@ stages:
       size: 1182
     params:
       params.yaml:
-        make_data.seed: 42
-        make_data.test_size: 0.2
+        make_data.seed: 50
+        make_data.test_size: 0.3
     outs:
     - path: .\dataa\processed\
       hash: md5
-      md5: 4f642b2f8d22c05c68b595cd1a9e0623.dir
-      size: 151101980
+      md5: 4a6b7da3389d8d4152a5774209652013.dir
+      size: 151102527
       nfiles: 2
