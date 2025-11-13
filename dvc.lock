@@ -18,6 +18,6 @@ stages:
     outs:
     - path: .\dataa\processed\
       hash: md5
-      md5: e4ded850f6e4eef0a89e00e0b146656a.dir
-      size: 151101986
+      md5: 4f642b2f8d22c05c68b595cd1a9e0623.dir
+      size: 151101980
       nfiles: 2
